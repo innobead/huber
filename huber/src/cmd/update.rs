@@ -38,14 +38,7 @@ pub struct UpdateArgs {
     prefer_stdlib: PlatformStdLib,
 
     #[cfg(target_os = "macos")]
-    #[arg(
-        help = "Prefer standard library (only for Linux or Windows)",
-        long,
-        hide = true,
-        num_args = 1,
-        default_value_t = get_default_stdlib(),
-        value_enum
-    )]
+    #[arg(skip = get_default_stdlib())]
     prefer_stdlib: PlatformStdLib,
 
     #[arg(
